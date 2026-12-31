@@ -11,6 +11,12 @@
 template<typename T>
 void printToAllPorts(T text, bool newLine = true) {
   String textResponse = String(text);
+  // Echo single-character responses to Xiaozhi voice UART before appending a newline.
+  if (moduleActivatedQ[1] && textResponse.length() == 1) {
+    SERIAL_VOICE.write((uint8_t)textResponse.charAt(0));
+    SERIAL_VOICE.flush();
+  }
+
   if (newLine) {
     textResponse += "\r\n";
   }
